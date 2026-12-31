@@ -1,0 +1,78 @@
+/* Extras sobre shelly-light.css */
+main {
+  align-items: start;
+}
+
+.functions {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.functions li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+}
+
+.functions span {
+  flex: 1;
+}
+
+.functions .icon {
+  width: 28px;
+  height: 28px;
+  color: var(--muted);
+}
+
+.toggle {
+  flex: none;
+  width: 70px;
+  height: 36px;
+  padding: 4px;
+  border: 0;
+  border-radius: 20px;
+  background: #30323d;
+}
+
+.toggle::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e4e4e7;
+  transition: transform .2s;
+}
+
+.toggle[aria-checked="true"] {
+  background: var(--accent);
+}
+
+.toggle[aria-checked="true"]::before {
+  transform: translateX(34px);
+}
+
+.state {
+  padding: 12px;
+  border: 1px solid;
+  border-radius: 10px;
+}
+
+.on .state {
+  color: #3ee04a;
+  background: #3ee04a18;
+}
+
+.offline .state {
+  background: #e23b3618;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle::before {
+    transition: none;
+  }
+}

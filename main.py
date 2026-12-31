@@ -6,8 +6,9 @@ import uvicorn
 from dotenv               import load_dotenv
 from fastapi.staticfiles  import StaticFiles
 from fastapi.responses    import FileResponse
-from fastapi              import FastAPI, HTTPException
+from fastapi              import FastAPI
 from src.shelly           import router as lights_router
+from src.tapo             import router as cameras_router
 
 
 # Load env variables
@@ -18,6 +19,7 @@ load_dotenv()
 
 app = FastAPI()
 app.include_router(lights_router)
+app.include_router(cameras_router)
 app.mount("/frontend", StaticFiles(directory="frontend"), name="frontend")
 
 # === APP GET'S === #
@@ -29,6 +31,10 @@ def main_page():
 @app.get("/lights")
 def lights_page():
   return FileResponse("frontend/static/shelly-light.html")
+
+@app.get("/cameras")
+def cameras_page():
+  return FileResponse("frontend/static/tapo-camera.html")
 
 # === APP POST'S === #
 
