@@ -1,0 +1,89 @@
+/* Extras sobre shelly-light.css */
+main {
+  align-items: start;
+}
+
+.arm,
+.siren {
+  grid-column: 1 / -1;
+}
+
+.arm {
+  padding: 16px;
+  border-radius: 40px;
+  background: #1d1e24;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.on .arm {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: #ffae0033;
+}
+
+.offline .arm {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: #e23b3618;
+}
+
+.siren {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.siren span {
+  flex: 1;
+}
+
+.siren .icon {
+  width: 30px;
+  height: 30px;
+}
+
+.toggle {
+  width: 70px;
+  height: 36px;
+  padding: 4px;
+  border: 0;
+  border-radius: 20px;
+  background: #30323d;
+}
+
+.toggle::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e4e4e7;
+  transition: transform .2s;
+}
+
+.toggle[aria-checked="true"] {
+  background: var(--accent);
+}
+
+.toggle[aria-checked="true"]::before {
+  transform: translateX(34px);
+}
+
+select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 14px 16px;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle::before {
+    transition: none;
+  }
+}

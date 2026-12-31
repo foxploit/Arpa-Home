@@ -18,6 +18,7 @@ dependencies = [
     { name = "fastapi", extra = ["standard"] },
     { name = "httpx" },
     { name = "pytapo" },
+    { name = "tinytuya" },
 ]
 
 [package.metadata]
@@ -26,6 +27,7 @@ requires-dist = [
     { name = "fastapi", extras = ["standard"], specifier = ">=0.170.8" },
     { name = "httpx", specifier = ">=0.29.0" },
     { name = "pytapo", specifier = ">=3.4.46" },
+    { name = "tinytuya", specifier = ">=1.22.1" },
 ]
 
 [[package]]
@@ -2100,6 +2102,20 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/91/87/250059077b15ef8892c054aa12a5cf4c7dc9e546c5d91bc07ccfb04c6e56/starlette-1.11.2.tar.gz", hash = "sha256:1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc", size = 2752172, upload-time = "2026-12-19T14:19:32.972Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/4f/c5/fe416a5a1e7666ad242bfe3fc875a3e0bc41636d0dbe55392ea6cabdda36/starlette-1.11.2-py3-none-any.whl", hash = "sha256:90b90d0111f9dee1411d613b4a57efb31e6cd8c3f506efddd5f7b15dd32e1aa1", size = 81601, upload-time = "2026-12-19T14:19:31.431Z" },
+]
+
+[[package]]
+name = "tinytuya"
+version = "1.22.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "colorama" },
+    { name = "cryptography" },
+    { name = "requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ee/53/45e8707ca9b025a081d310d4f5c487aed6ebd8881d8fbdac8a0db18a5ad1/tinytuya-1.22.1.tar.gz", hash = "sha256:50b0027800a99ea02597d7ae3bb3ef81156cdbb0db6cb1c357fbb87b90224ffd", size = 204225, upload-time = "2026-12-29T19:06:08.859Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1a/0c/694d4d583ee57e1527d3a9389e33f298104852c290af0ecb2db11d1547c1/tinytuya-1.22.1-py3-none-any.whl", hash = "sha256:7017573cbed9893e4b7ec711c306a48ffdce0271b28ffa932cc235c14b54b787", size = 181842, upload-time = "2026-12-29T19:06:07.828Z" },
 ]
 
 [[package]]

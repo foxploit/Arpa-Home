@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARPA · Alarma</title>
+  <link rel="stylesheet" href="/frontend/css/shelly-light.css">
+  <link rel="stylesheet" href="/frontend/css/tuya-alarm.css">
+</head>
+
+<body>
+  <header>
+    <a href="/" class="home" aria-label="Inicio">
+      <svg class="icon" viewBox="0 0 24 24">
+        <path d="M3 10l9-7 9 7v11h-6v-6H9v6H3z" />
+      </svg>
+    </a>
+    <h1>ARPA · <span>Alarma</span></h1>
+    <button id="open-add" class="primary">+ Añadir alarma</button>
+  </header>
+
+  <p id="message" role="status">Cargando alarma…</p>
+  <main id="alarms"></main>
+
+  <template id="card">
+    <article class="card">
+      <svg class="icon bulb" viewBox="0 0 24 24">
+        <path d="M12 2l8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5zM8 12l3 3 5-6" />
+      </svg>
+      <div>
+        <h2></h2>
+        <p class="host"></p>
+      </div>
+      <details>
+        <summary aria-label="Opciones">⋮</summary>
+        <button class="delete">Eliminar</button>
+      </details>
+      <button class="arm"></button>
+      <div class="siren">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path d="M4 18c3-3 1-12 8-12s5 9 8 12zM12 3v3M10 21h4" />
+        </svg>
+        <span>Sirena</span>
+        <button class="toggle" role="switch" aria-label="Sirena"></button>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="dialog">
+    <form id="form">
+      <h2>Añadir alarma</h2>
+      <label>Nombre
+        <input name="name" placeholder="Ej. Alarma Casa" pattern="[^\/]+" title="Sin barras" required>
+      </label>
+      <label>Host
+        <input name="host" placeholder="Ej. 192.168.1.50" required>
+      </label>
+      <label>Device ID
+        <input name="device_id" autocomplete="off" required>
+      </label>
+      <label>Local key
+        <input name="local_key" type="password" autocomplete="off" required>
+      </label>
+      <label>Versión
+        <select name="version">
+          <option>3.3</option>
+          <option>3.4</option>
+          <option selected>3.5</option>
+        </select>
+      </label>
+      <p id="form-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="cancel">Cancelar</button>
+        <button class="primary" id="save">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/frontend/js/tuya-alarm.js"></script>
+</body>
+
+</html>
