@@ -1,0 +1,92 @@
+/* Extras sobre shelly-light.css */
+main {
+  padding-top: 48px;
+}
+
+main .card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 320px;
+  color: inherit;
+  text-decoration: none;
+  text-align: center;
+}
+
+main .card .icon {
+  width: 110px;
+  height: 110px;
+  stroke-width: 1.4;
+}
+
+main .card h2 {
+  font-size: 2rem;
+}
+
+.summary,
+.warning {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.warning {
+  color: var(--danger);
+  font-size: 1rem;
+}
+
+.arrow {
+  position: absolute;
+  top: 16px;
+  right: 28px;
+  font-size: 2.5rem;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding-top: 16px;
+  }
+
+  main .card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 16px;
+    min-height: 0;
+    padding: 16px 40px 16px 16px;
+    text-align: left;
+  }
+
+  main .card .icon {
+    grid-row: 1 / span 3;
+    width: 40px;
+    height: 40px;
+    stroke-width: 1.8;
+  }
+
+  main .card h2 {
+    font-size: 1.15rem;
+  }
+
+  .summary {
+    font-size: .95rem;
+  }
+
+  .warning {
+    grid-column: 2;
+    font-size: .85rem;
+  }
+
+  .arrow {
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    font-size: 1.6rem;
+  }
+}

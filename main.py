@@ -28,7 +28,7 @@ app.mount("/frontend", StaticFiles(directory="frontend"), name="frontend")
 
 @app.get("/")
 def main_page():
-  return "This is the main page of ARPA, still on development"
+  return FileResponse("frontend/static/home.html")
 
 @app.get("/lights")
 def lights_page():

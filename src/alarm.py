@@ -13,7 +13,7 @@ class Alarm:
   def connect(self):
     try:
       self.c = Tuya(self.device_id, self.host, self.key, version=self.version)
-      self.c.set_socketPersistent(True)
+      self.c.set_socketPersistent(False)
       self.c.set_socketNODELAY(True)
     except Exception as e:
       raise ConnectionError(f"[-] Alarm {self.host} can not be connected -> Error: {e}")

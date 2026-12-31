@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARPA · Inicio</title>
+  <link rel="stylesheet" href="/frontend/css/shelly-light.css">
+  <link rel="stylesheet" href="/frontend/css/home.css">
+</head>
+
+<body>
+  <header>
+    <a href="/" class="home" aria-label="Inicio">
+      <svg class="icon" viewBox="0 0 24 24">
+        <path d="M3 10l9-7 9 7v11h-6v-6H9v6H3z" />
+      </svg>
+    </a>
+    <h1>ARPA · <span>Inicio</span></h1>
+  </header>
+
+  <main>
+    <a class="card" id="lights" href="/lights">
+      <span class="arrow">›</span>
+      <svg class="icon bulb" viewBox="0 0 24 24">
+        <path d="M9 17c0-3-3-3-3-7a6 6 0 0 1 12 0c0 4-3 4-3 7zM10 21h4M12 1v1M3 10H1M23 10h-2M4 3l1 1M20 3l-1 1" />
+      </svg>
+      <h2>Luces</h2>
+      <p class="summary">Cargando…</p>
+      <p class="warning" hidden></p>
+    </a>
+    <a class="card" id="cameras" href="/cameras">
+      <span class="arrow">›</span>
+      <svg class="icon bulb" viewBox="0 0 24 24">
+        <path d="M3 7h4l2-3h6l2 3h4v13H3z" />
+        <circle cx="12" cy="13" r="4" />
+      </svg>
+      <h2>Cámaras</h2>
+      <p class="summary">Cargando…</p>
+      <p class="warning" hidden></p>
+    </a>
+    <a class="card" id="alarms" href="/alarm">
+      <span class="arrow">›</span>
+      <svg class="icon bulb" viewBox="0 0 24 24">
+        <path d="M12 2l8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5zM8 12l3 3 5-6" />
+      </svg>
+      <h2>Alarma</h2>
+      <p class="summary">Cargando…</p>
+      <p class="warning" hidden></p>
+    </a>
+  </main>
+
+  <script src="/frontend/js/home.js"></script>
+</body>
+
+</html>
