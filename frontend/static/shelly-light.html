@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARPA · Luces</title>
+  <link rel="stylesheet" href="/frontend/css/shelly-light.css">
+</head>
+
+<body>
+  <header>
+    <a href="/" class="home" aria-label="Inicio">
+      <svg class="icon" viewBox="0 0 24 24">
+        <path d="M3 10l9-7 9 7v11h-6v-6H9v6H3z" />
+      </svg>
+    </a>
+    <h1>ARPA · <span>Luces</span></h1>
+    <button id="open-add" class="primary">+ Añadir luz</button>
+  </header>
+
+  <p id="message" role="status">Cargando luces…</p>
+  <main id="lights"></main>
+
+  <template id="card">
+    <article class="card">
+      <svg class="icon bulb" viewBox="0 0 24 24">
+        <path d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8zM9 20h6M10 23h4" />
+      </svg>
+      <div>
+        <h2></h2>
+        <p class="host"></p>
+      </div>
+      <details>
+        <summary aria-label="Opciones">⋮</summary>
+        <button class="delete">Eliminar</button>
+      </details>
+      <button class="switch" role="switch"><span></span></button>
+      <p class="state"></p>
+    </article>
+  </template>
+
+  <dialog id="dialog">
+    <form id="form">
+      <h2>Añadir luz</h2>
+      <label>Nombre
+        <input name="name" placeholder="Ej. Luz cocina" pattern="[^\/]+" title="Sin barras" required>
+      </label>
+      <label>IP
+        <input name="host" placeholder="Ej. 192.168.1.100" required>
+      </label>
+      <label>Contraseña
+        <input name="password" type="password" required>
+      </label>
+      <p id="form-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="cancel">Cancelar</button>
+        <button class="primary">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/frontend/js/shelly-light.js"></script>
+</body>
+
+</html>
